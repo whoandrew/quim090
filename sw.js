@@ -1,4 +1,4 @@
-const CACHE = 'quim090-21c7a8f6f7fc';
+const CACHE = 'quim090-44589cadd4b8';
 const ARCHIVOS = ['./', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('quim090-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
